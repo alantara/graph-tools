@@ -1,7 +1,8 @@
 CC = g++
 CFLAGS = -Wall -g -O2
 
-SRCS = $(wildcard src/*.cpp)
+EXCLUDE = src/gen-template.cpp src/template.cpp
+SRCS = $(filter-out $(EXCLUDE), $(wildcard src/*.cpp))
 TARGETS = $(SRCS:src/%.cpp=bin/%)
 
 all: $(TARGETS)
