@@ -1,5 +1,5 @@
 CC = g++
-CFLAGS = -Wall -g -O2
+CFLAGS = -Wall -g -fsanitize=address -D_GLIBCXX_NO_ASSERTIONS
 
 EXCLUDE = src/gen-template.cpp src/template.cpp
 SRCS = $(filter-out $(EXCLUDE), $(wildcard src/*.cpp))
